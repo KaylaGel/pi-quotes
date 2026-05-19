@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 import st7789
 
 DISPLAY = st7789.ST7789(
-    port=0, cs=0, dc=25, backlight=None, rst=27,
+    port=0, cs=0, dc=27, backlight=22, rst=4,
     width=240, height=280,
     rotation=0, spi_speed_hz=80_000_000,
 )
