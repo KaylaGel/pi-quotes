@@ -1,6 +1,7 @@
 import random
 import textwrap
 import datetime
+import time
 from PIL import Image, ImageDraw, ImageFont
 import st7789
 
@@ -69,6 +70,8 @@ def main():
     quote, author = random.choice(QUOTES)
     img = render(quote, author)
     DISPLAY.display(img)
+    while True:
+        time.sleep(3600)
 
 
 if __name__ == "__main__":
