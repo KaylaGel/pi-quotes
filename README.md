@@ -4,11 +4,35 @@ Displays a daily inspirational quote on a [Whisplay HAT](https://www.pisugar.com
 
 ## Setup
 
+**1. Enable SPI** (required for the display)
+```bash
+sudo raspi-config
+# Interface Options → SPI → Yes → Finish → reboot
+```
+
+**2. Install system dependencies**
+```bash
+sudo apt update
+sudo apt install python3-pip python3-pil fonts-dejavu-core
+```
+
+**3. Get the code onto the Pi**
+
+Clone from GitHub:
+```bash
+git clone https://github.com/kkgelman/whisplay-quotes.git
+cd whisplay-quotes
+```
+
+Or copy from your Mac over the network:
+```bash
+scp -r /path/to/whisplay-quotes pi@<pi-ip-address>:~/
+```
+
+**4. Install Python dependencies**
 ```bash
 pip install -r requirements.txt
 ```
-
-Enable SPI on the Pi: `raspi-config` → Interface Options → SPI → Yes.
 
 ## Run
 
@@ -27,6 +51,8 @@ Add:
 @reboot  sleep 30 && cd /home/pi/whisplay-quotes && python display_quote.py
 @daily   cd /home/pi/whisplay-quotes && python display_quote.py
 ```
+
+The `@reboot` line waits 30 seconds after boot before running, and `@daily` refreshes the quote at midnight.
 
 ## Adding quotes
 
